@@ -514,69 +514,6 @@ a:hover {
     font-family: var(--font-ui);
 }
 
-/* Cookie Banner */
-.cookie-banner {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: white;
-    padding: 1rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--color-border);
-    z-index: 2000;
-    max-width: min(340px, calc(100vw - 40px));
-}
-
-.cookie-content {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    align-items: flex-start;
-}
-
-.cookie-content p {
-    font-family: var(--font-ui);
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    margin: 0;
-}
-
-.cookie-actions {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.cookie-actions .btn {
-    min-width: 90px;
-}
-
-.cookie-content details {
-    font-family: var(--font-ui);
-    font-size: 0.85rem;
-    max-height: 40vh;
-    overflow-y: auto;
-}
-
-.cookie-content summary {
-    cursor: pointer;
-    text-decoration: underline;
-}
-
-.cookie-content details p {
-    margin-top: 0.5rem;
-}
-
-.cookie-link {
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    text-decoration: underline;
-    margin-bottom: 0.75rem;
-}
-
 /* Mobile Responsiveness */
 /* Research threads */
 .thread-grid {

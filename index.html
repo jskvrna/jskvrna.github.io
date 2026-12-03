@@ -22,6 +22,18 @@
 	<!-- Custom CSS -->
 	<link rel="stylesheet" href="assets/css/premium.css">
 
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1DEL8L2GJ4"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+		gtag('config', 'G-1DEL8L2GJ4', {
+			allow_google_signals: false,
+			allow_ad_personalization_signals: false
+		});
+	</script>
+
 </head>
 
 <body>
@@ -300,34 +312,9 @@
 					aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
 				<a href="mailto:jan.skvrna@cvut.cz" aria-label="Email"><i class="fas fa-envelope"></i></a>
 			</div>
-			<button id="cookie-settings" class="cookie-link" type="button">Cookie settings</button>
 			<p class="copyright">&copy; 2026 Jan Skvrna. Built with a focus on clean research communication.</p>
 		</div>
 	</footer>
-
-	<!-- Cookie Consent -->
-	<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Analytics cookie preferences" hidden>
-		<div class="cookie-content">
-			<p>Allow Google Analytics cookies to measure visits?</p>
-			<div class="cookie-actions">
-				<button id="accept-cookies" class="btn btn-sm btn-outline" type="button">Accept</button>
-				<button id="decline-cookies" class="btn btn-sm btn-outline" type="button">Decline</button>
-			</div>
-			<details>
-				<summary>Details</summary>
-				<p>Jan Skvrna uses Google Analytics to understand page visits and interactions. If you accept,
-					Google receives usage data, including page URLs and browser and device information.
-					Analytics cookies last up to one year; your choice is remembered for six months.
-					Analytics is optional. Change or withdraw your choice anytime using Cookie settings in the footer.
-					Declining removes this site's Google Analytics cookies.</p>
-				<p>Google may process data outside the EU. Read
-					<a href="https://policies.google.com/privacy">Google's privacy policy</a> and
-					<a href="https://policies.google.com/technologies/partner-sites">how Google uses site data</a>.
-					For questions or privacy requests, contact <a href="mailto:jan.skvrna@cvut.cz">jan.skvrna@cvut.cz</a>.
-					You can also contact the <a href="https://uoou.gov.cz/">Czech data protection authority</a>.</p>
-			</details>
-		</div>
-	</div>
 
 	<!-- Poster Popup Modal -->
 	<div id="poster-modal" class="poster-modal" role="dialog" aria-modal="true" aria-hidden="true"
@@ -340,10 +327,6 @@
 
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {
-			const cookieBanner = document.getElementById('cookie-banner');
-			const acceptButton = document.getElementById('accept-cookies');
-			const declineButton = document.getElementById('decline-cookies');
-			const settingsButton = document.getElementById('cookie-settings');
 			const posterModal = document.getElementById('poster-modal');
 			const posterModalImage = document.getElementById('poster-modal-image');
 			const posterModalClose = document.getElementById('poster-modal-close');
@@ -393,58 +376,6 @@
 				if (event.key === 'Escape' && posterModal.classList.contains('is-open')) {
 					closePosterModal();
 				}
-			});
-
-			const measurementId = 'G-1DEL8L2GJ4';
-			const consentCookie = document.cookie.split('; ').find(item => item.startsWith('cookie_consent='));
-			let analyticsStarted = false;
-
-			function runAnalytics() {
-				if (analyticsStarted) return;
-				analyticsStarted = true;
-				window['ga-disable-' + measurementId] = false;
-				window.dataLayer = window.dataLayer || [];
-				window.gtag = function () { window.dataLayer.push(arguments); };
-				window.gtag('js', new Date());
-				window.gtag('config', measurementId, {
-					cookie_domain: location.hostname,
-					cookie_expires: 365 * 24 * 60 * 60,
-					cookie_update: false,
-					allow_google_signals: false,
-					allow_ad_personalization_signals: false
-				});
-				const script = document.createElement('script');
-				script.async = true;
-				script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-				document.head.appendChild(script);
-			}
-
-			function saveConsent(accepted) {
-				document.cookie = 'cookie_consent=' + accepted + '; Max-Age=15552000; Path=/; SameSite=Lax; Secure';
-				cookieBanner.hidden = true;
-				if (accepted) {
-					runAnalytics();
-				} else {
-					window['ga-disable-' + measurementId] = true;
-					document.cookie.split('; ').forEach(function (cookie) {
-						const name = cookie.split('=')[0];
-						if (name === '_ga' || name.startsWith('_ga_')) {
-							document.cookie = name + '=; Max-Age=0; Path=/; Secure';
-							document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname + '; Secure';
-						}
-					});
-					if (analyticsStarted) location.reload();
-				}
-				settingsButton.focus();
-			}
-
-			if (consentCookie === 'cookie_consent=true') runAnalytics();
-			cookieBanner.hidden = consentCookie === 'cookie_consent=true' || consentCookie === 'cookie_consent=false';
-			acceptButton.addEventListener('click', () => saveConsent(true));
-			declineButton.addEventListener('click', () => saveConsent(false));
-			settingsButton.addEventListener('click', function () {
-				cookieBanner.hidden = false;
-				acceptButton.focus();
 			});
 		});
 	</script>
